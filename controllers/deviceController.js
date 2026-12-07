@@ -1,9 +1,16 @@
 const Device = require('../models/Device');
+const Room = require('../models/Room');
 
 exports.getRoomDevices = async (req, res) => {
     try {
         const devices = await Device.find({ roomId: req.roomId }).select('-tokenHash').sort({ createdAt: -1 });
-        res.status(200).json({ success: true, count: devices.length, devices });
+        const room = await Room.findById(req.roomId).select('name');
+        res.status(200).json({
+            success: true,
+            count: devices.length,
+            roomName: room?.name || 'Room',
+            devices
+        });
     } catch (error) {
         res.status(500).json({ success: false, error: 'Server Error to fetch devices : ' + error.message });
     }

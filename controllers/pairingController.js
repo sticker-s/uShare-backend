@@ -1,6 +1,7 @@
 const PairingCode = require('../models/PairingCode');
 const PairingRequest = require('../models/PairingRequest');
 const Device = require('../models/Device');
+const Room = require('../models/Room');
 const { generateRawToken, hashToken } = require('../utils/cryptoUtils');
 
 const generate6DigitCode = () => {
@@ -174,10 +175,13 @@ exports.checkRequestStatus = async (req, res) => {
             return res.status(200).json({ success: true, status: 'rejected', message: 'owner rejected your request' });
         }
 
+        const room = await Room.findById(request.roomId).select('name');
+
         return res.status(200).json({
             success: true,
             status: 'approved',
             roomId: request.roomId,
+            roomName: room?.name || 'Room',
             deviceId: request.newDeviceId,
             deviceToken: request.issuedToken,
             roomKey: request.roomKey

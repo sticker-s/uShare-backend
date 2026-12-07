@@ -24,6 +24,7 @@ exports.createRoom = async (req, res) => {
         res.status(201).json({
             success: true,
             roomId: newRoom._id,
+            roomName: newRoom.name,
             rawToken: rawToken,
             ownerDevice: {
                 id: ownerDevice._id,
