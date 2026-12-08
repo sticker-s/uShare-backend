@@ -2,7 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors')
 const connectDB = require('./config/db');
-const roomController = require('./controllers/roomController');
+const roomRoutes = require('./routes/roomRoutes');
 const deviceRoutes = require('./routes/deviceRoutes');
 const pairingRoutes = require('./routes/pairingRoutes');
 const itemRoutes = require('./routes/itemRoutes');
@@ -26,8 +26,8 @@ app.get('/', (req, res) => {
     res.send("ushare backend is da here");
 });
 
-//* Room creation route
-app.post('/api/rooms/create', roomController.createRoom);
+//* Room routes
+app.use('/api/rooms', roomRoutes);
 
 //* device management routes
 app.use('/api/devices', deviceRoutes);
