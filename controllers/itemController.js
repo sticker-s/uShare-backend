@@ -103,7 +103,7 @@ exports.getUploadSignature = async (req, res) => {
 exports.confirmUploadComplete = async (req, res) => {
     try {
         const { itemId } = req.params;
-        const { cloudUrl } = req.body;
+        const { cloudUrl, publicId } = req.body;
         const item = await Item.findOne({ _id: itemId, roomId: req.roomId });
 
         if (!item) {
@@ -116,6 +116,8 @@ exports.confirmUploadComplete = async (req, res) => {
         if (cloudUrl) {
             item.fileData.url = cloudUrl;
         }
+        if (publicId)
+            item.fileData.cloudinaryPublicId = publicId;
         await item.save();
         await item.populate('senderDeviceId', 'name role');
 
@@ -168,4 +170,3 @@ exports.deleteItem = async (req, res) => {
         res.status(500).json({ success: false, error: error.message });
     }
 };
-

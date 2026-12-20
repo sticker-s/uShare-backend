@@ -17,7 +17,7 @@ const startCleanupTask = () => {
                   const publicId = item.fileData.publicId || item.fileData.cloudinaryPublicId;
                   if (publicId) {
                     const resourceType = item.fileData.mimeType?.startsWith('image/') ? 'image' : 'raw';
-                    await deleteFromCloudinary(publicId, resourceType);
+                    await deleteFromCloudinary(publicId, 'raw');
                     console.log(`[Cleanup] Purged expired cloud asset: ${publicId}`);
                   }
                 }

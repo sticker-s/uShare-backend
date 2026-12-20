@@ -35,13 +35,19 @@ const generateUploadSignature = (publicId, folder) => {
 const deleteFromCloudinary = async (publicId, resourceType = 'raw') => {
     try {
         let res = await cloudinary.uploader.destroy(publicId, { resource_type: resourceType });
-        if (res.result === 'not found' && resourceType === 'raw') {
-            res = await cloudinary.uploader.destroy(publicId, { resource_type: 'image' });
+        if (res.result === 'not found' && publicId.includes('/')) {
+            const baseId = publicId.split('/').pop();
+            res = await cloudinary.uploader.destroy(baseId, { resource_type: resourceType });
+        }
+        if (res.result === 'not found') {
+            const fallbackType = resourceType === 'raw' ? 'image' : 'raw';
+            res = await cloudinary.uploader.destroy(publicId, { resource_type: fallbackType });
         }
         console.log(`[cloudinary cleanup] Deleted asset: ${publicId} (status: ${res.result})`);
     } catch (error) {
         console.error('[cloudinary Deletion Error]:', error.message);
     }
+
 };
 
 module.exports = { generateUploadSignature, deleteFromCloudinary };

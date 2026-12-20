@@ -65,7 +65,7 @@ exports.killRoom = async (req, res) => {
             const publicId = item.fileData?.cloudinaryPublicId || item.fileData?.publicId;
             if (publicId) {
                 const resourceType = item.fileData.mimeType?.startsWith('image/') ? 'image' : 'raw';
-                await deleteFromCloudinary(publicId, resourceType);
+                await deleteFromCloudinary(publicId, 'raw');
             }
         }
 
