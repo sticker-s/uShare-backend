@@ -24,5 +24,5 @@ const itemSchema = new mongoose.Schema({
 });
 
 //TTL index: to cleanup after expires
-itemSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
+// itemSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 module.exports = mongoose.model('Item', itemSchema);
